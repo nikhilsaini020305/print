@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="UV Texture.css">
+</head>
+<body>
+    <nav>
+    <div class="nav-top">
+      <div class="logo"  style="text-align: center;">SHIV HUMAN OFFSET Printing Press</div>
+      <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="About Us.html">About Us</a>
+      <a href="1.html">Contact</a>
+    </div>
+  </nav>    
+    <br>
+      <div class="box1">
+        <div id="text-box">UV Texture<br><h6>Free Texture CDR File | Free downloads</h6></div>
+      </div>
+    <div class="pagination">
+    <button onclick="prevPage()"><< Previous Page</button>
+    <button onclick="nextPage()">Next Page >></button>
+  </div>
+  <div class="gallery" id="gallery"></div>
+
+
+     <footer>
+        <footer style="background-color: #222; color: #fff; padding: 40px 20px; font-size: 20px;" >
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+            
+            <!-- Company Section -->
+            <div>
+              <h3>SHIV HUMAN OFFSET Printing Press</h3>
+              
+              <p>Dedicated for development of printing industry</p>
+              <address>
+                Ladies Market,<br>
+                Mandi Adampur(Hisar)-125052, Haryana, India
+              </address>
+            </div>
+        
+            <!-- Useful Links -->
+            <div>
+              <h4>USEFUL LINKS</h4>
+              <ul style="list-style: none; padding: 0;" class="USEFUL">
+                <li><a href="About Us.html">About Us</a></li>
+                <li><a href="1.html">Contact Us</a></li>
+                <li><a href="1.html">Our Location</a></li>
+                <li><a href=".html">Terms & Conditions</a></li>
+                
+              </ul>
+            </div>
+        
+            <!-- Visit Counter + Newsletter -->
+            <div>
+              
+              <p>Subscribe to Our Newsletter to get Important News, Amazing Offers & Inside Scoops:</p>
+              <form>
+                <input type="email" placeholder="Enter your Email" style="padding: 8px; width: 200px;">
+                <button type="submit" style="background-color: #2ecc71; color: white; padding: 8px 12px;">Subscribe</button>
+              </form><br>
+              <div style="margin-top: 10px;">
+                <a href="#"><img src="download (3).jpg" alt="Instagram" style="width:50px;"/>Instagram</a>
+                <a href="#"><img src="download (3).png" alt="facebook" style="width:50px; margin-left: 10px;"/>Facebook</a>
+                <a href="#"><img src="download (4).png" alt="mail" style="width:50px; margin-left: 10px;"/>Mail</a>
+                <a href="#"><img src="download (4).jpg" alt="whatsapp " style="width:50px; margin-left: 10px;"/>Whatsapp </a>
+              </div>
+            </div>
+          </div>
+        </footer>
+        
+      </footer>
+        <script>
+    const images = [
+      { src: 'image/96_Texture UV Type-1.jpg', title: 'Texture UV Type-1' },
+      { src: 'image/97_Texture UV Type-2.jpg', title: 'Texture UV Type-2' },
+      { src: 'image/98_Texture UV Type-3.jpg', title: 'Texture UV Type-3' },
+      { src: 'image/99_Texture UV Type-4.jpg', title: 'Texture UV Type-4' },
+      { src: 'image/100_Texture UV Type-5.jpg', title: 'Texture UV Type-5' },
+      { src: 'image/101_Texture UV Type-6.jpg', title: 'Texture UV Type-6' },
+      { src: 'image/454_Texture UV Type-7.jpg', title: 'Texture UV Type-7' },
+      { src: 'image/455_Texture UV Type-8.jpg', title: 'Texture UV Type-8' },
+      { src: 'image/456_Texture UV Type-9.jpg', title: 'Texture UV Type-9' },
+      { src: 'image/457_Texture UV Type-10.jpg', title: 'Texture UV Type-10' },
+      { src: 'image/458_Texture UV Type-11.jpg', title: 'Texture UV Type-11' },
+      { src: 'image/459_Texture UV Type-12.jpg', title: 'Texture UV Type-12' },
+      { src: 'image/460_Texture UV Type-13.jpg', title: 'Texture UV Type-13' },
+      { src: 'image/461_Texture UV Type-14.jpg', title: 'Texture UV Type-14' },
+      { src: 'image/482_Texture UV Type-15.jpg', title: 'Texture UV Type-15' },
+      { src: 'image/483_Texture UV Type-16.jpg', title: 'Texture UV Type-16' },
+      { src: 'image/484_Texture UV Type-17.jpg', title: 'Texture UV Type-17' },
+      { src: 'image/485_Texture UV Type-18.jpg', title: 'Texture UV Type-18' },
+      { src: 'image/486_Texture UV Type-19.jpg', title: 'Texture UV Type-19' },
+      { src: 'image/487_Texture UV Type-20.jpg', title: 'Texture UV Type-20' },
+    ];
+
+    const itemsPerPage = 8;
+    let currentPage = 0;
+
+    function renderGallery() {
+      const gallery = document.getElementById('gallery');
+      gallery.innerHTML = '';
+
+      const start = currentPage * itemsPerPage;
+      const end = start + itemsPerPage;
+      const currentImages = images.slice(start, end);
+
+      currentImages.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${item.src}" alt="${item.title}">
+          <div class="card-title">${item.title}</d  iv>
+        `;
+        gallery.appendChild(card);
+      });
+    }
+
+    function nextPage() {
+      if ((currentPage + 1) * itemsPerPage < images.length) {
+        currentPage++;
+        renderGallery();
+      }
+    }
+
+    function prevPage() {
+      if (currentPage > 0) {
+        currentPage--;
+        renderGallery();
+      }
+    }
+
+    // Initial render
+    renderGallery();
+
+     function toggleMenu() {
+      const nav = document.getElementById('navLinks');
+      nav.classList.toggle('active');
+    }
+  </script>
+</body>
+</html>

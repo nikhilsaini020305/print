@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="Envelope.css">
+</head>
+<body>
+    <nav>
+    <div class="nav-top">
+      <div class="logo"  style="text-align: center;">SHIV HUMAN OFFSET Printing Press</div>
+      <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="About Us.html">About Us</a>
+      <a href="1.html">Contact</a>
+    </div>
+  </nav>    
+    <br>
+      <div class="box1">
+        <div id="text-box">Envelope<br><h6>Business Envelope Designs</h6></div>
+      </div>
+    <div class="pagination">
+    <button onclick="prevPage()"><< Previous Page</button>
+    <button onclick="nextPage()">Next Page >></button>
+  </div>
+  <div class="gallery" id="gallery"></div>
+
+
+       <footer>
+        <footer style="background-color: #222; color: #fff; padding: 40px 20px; font-size: 20px;" >
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+            
+            <!-- Company Section -->
+            <div>
+              <h3>SHIV HUMAN OFFSET Printing Press</h3>
+              
+              <p>Dedicated for development of printing industry</p>
+              <address>
+                Ladies Market,<br>
+                Mandi Adampur(Hisar)-125052, Haryana, India
+              </address>
+            </div>
+        
+            <!-- Useful Links -->
+            <div>
+              <h4>USEFUL LINKS</h4>
+              <ul style="list-style: none; padding: 0;" class="USEFUL">
+                <li><a href="About Us.html">About Us</a></li>
+                <li><a href="1.html">Contact Us</a></li>
+                <li><a href="1.html">Our Location</a></li>
+                <li><a href=".html">Terms & Conditions</a></li>
+                
+              </ul>
+            </div>
+        
+            <!-- Visit Counter + Newsletter -->
+            <div>
+              
+              <p>Subscribe to Our Newsletter to get Important News, Amazing Offers & Inside Scoops:</p>
+              <form>
+                <input type="email" placeholder="Enter your Email" style="padding: 8px; width: 200px;">
+                <button type="submit" style="background-color: #2ecc71; color: white; padding: 8px 12px;">Subscribe</button>
+              </form><br>
+              <div style="margin-top: 10px;">
+                <a href="#"><img src="download (3).jpg" alt="Instagram" style="width:50px;"/>Instagram</a>
+                <a href="#"><img src="download (3).png" alt="facebook" style="width:50px; margin-left: 10px;"/>Facebook</a>
+                <a href="#"><img src="download (4).png" alt="mail" style="width:50px; margin-left: 10px;"/>Mail</a>
+                <a href="#"><img src="download (4).jpg" alt="whatsapp " style="width:50px; margin-left: 10px;"/>Whatsapp </a>
+              </div>
+            </div>
+          </div>
+        </footer>
+        
+      </footer>
+        <script>
+    const images = [
+      { src: 'image/105_ENV-1.jpg', title: 'ENV-1' },
+      { src: 'image/231_ENV-2.jpg', title: 'ENV-2' },
+      { src: 'image/232_ENV-3.jpg', title: 'ENV-3' },
+      { src: 'image/233_ENV-4.jpg', title: 'ENV-4' },
+      { src: 'image/234_ENV-5.jpg', title: 'ENV-5' },
+      { src: 'image/235_ENV-6.jpg', title: 'ENV-6' },
+      { src: 'image/236_ENV-7.jpg', title: 'ENV-7' },
+      { src: 'image/237_ENV-8.jpg', title: 'ENV-8' },
+      { src: 'image/238_ENV-9.jpg', title: 'ENV-9' },
+      { src: 'image/239_ENV-10.jpg', title: 'ENV-10' },
+      { src: 'image/328_ENV-11.jpg', title: 'ENV-11' },
+      { src: 'image/329_ENV-12.jpg', title: 'ENV-12' },
+      { src: 'image/330_ENV-13.jpg', title: 'ENV-13' },
+      { src: 'image/331_ENV-14.jpg', title: 'ENV-14' },
+      { src: 'image/332_ENV-15.jpg', title: 'ENV-15' },
+      { src: 'image/333_ENV-16.jpg', title: 'ENV-16' },
+      { src: 'image/334_ENV-17.jpg', title: 'ENV-17' },
+      { src: 'image/335_ENV-18.jpg', title: 'ENV-18' },
+      { src: 'image/336_ENV-19.jpg', title: 'ENV-19' },
+      { src: 'image/337_ENV-20.jpg', title: 'ENV-20' },
+    ];
+
+    const itemsPerPage = 8;
+    let currentPage = 0;
+
+    function renderGallery() {
+      const gallery = document.getElementById('gallery');
+      gallery.innerHTML = '';
+
+      const start = currentPage * itemsPerPage;
+      const end = start + itemsPerPage;
+      const currentImages = images.slice(start, end);
+
+      currentImages.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${item.src}" alt="${item.title}">
+          <div class="card-title">${item.title}</d  iv>
+        `;
+        gallery.appendChild(card);
+      });
+    }
+
+    function nextPage() {
+      if ((currentPage + 1) * itemsPerPage < images.length) {
+        currentPage++;
+        renderGallery();
+      }
+    }
+
+    function prevPage() {
+      if (currentPage > 0) {
+        currentPage--;
+        renderGallery();
+      }
+    }
+
+    // Initial render
+    renderGallery();
+
+     function toggleMenu() {
+      const nav = document.getElementById('navLinks');
+      nav.classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
